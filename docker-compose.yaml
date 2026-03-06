@@ -1,0 +1,18 @@
+
+services:
+  orders-db:
+    container_name: orders_ms_database
+    image: postgres:15.3
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: orders_db
+    ports:
+      - '5432:5432'
+
+    volumes:
+      - ./orders_db_data:/var/lib/postgresql/data
+
+# THIS IS ONLY FOR NAMED VOLUMES
+# volumes:
+#   orders_db_data:
